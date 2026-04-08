@@ -33,9 +33,11 @@ function ProjectCard({
         </h3>
         <ArrowUpRight className="w-4 h-4 text-muted-foreground/30 group-hover:text-[#f97316] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </div>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-        {project.description}
-      </p>
+      <div className="flex items-start justify-between gap-4 mb-5">
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {project.description}
+        </p>
+      </div>
       <div className="flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (
           <span
@@ -66,12 +68,33 @@ export default function ProjectsSection() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {projects
-          .filter((p) => p.featured)
-          .map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
-          ))}
+      <div className="grid grid-cols-12 gap-6 items-start">
+        <div className="col-span-12 md:col-span-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {projects
+              .filter((p) => p.featured)
+              .map((project, i) => (
+                <ProjectCard key={project.title} project={project} index={i} />
+              ))}
+          </div>
+        </div>
+
+        <div className="hidden md:flex col-span-5 items-center justify-center">
+          <div className="text-right space-y-2">
+            <p className="text-xl font-medium text-white/80 tracking-wide drop-shadow-[0_0_10px_rgba(34,197,94,0.2)]">
+              Building more <span className="text-[#22c55e] text-2xl">↗</span>
+            </p>
+
+            <p className="text-sm text-white/40 flex items-center justify-end gap-2">
+              Compiling Resources
+              <span className="flex gap-1 ml-1">
+                <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse" />
+                <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse delay-100" />
+                <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse delay-200" />
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -12,7 +12,7 @@ export default function LocationCard() {
       <div className="flex items-center gap-2 mt-3">
         <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full" />
         <span className="text-xs text-muted-foreground">
-          Remote &middot; Open to work
+          Remote / Open to relocate
         </span>
       </div>
     </GlassCard>

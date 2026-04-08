@@ -24,9 +24,9 @@ export default function ContactSection() {
         <a
           href="mailto:hdhingraclicks@gmail.com"
           onClick={playClick}
-          className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium bg-[#22c55e] text-black rounded-lg transition-all duration-200 hover:brightness-110 hover:scale-[1.02]"
+          className="inline-flex items-center px-6 py-3 text-sm font-medium rounded-lg border border-white/20 text-foreground transition-all duration-200 hover:bg-white/10"
         >
-          Say hello
+          hdhingraclicks@gmail.com
         </a>
       </motion.div>
 

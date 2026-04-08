@@ -11,11 +11,11 @@ export default function AboutCard() {
         About
       </h3>
       <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-        Started in SEO and digital marketing — learned how users think, what
+        Started in SEO and digital marketing learned how users think, what
         drives engagement, and how data shapes decisions.
       </p>
       <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-        Now I build web and AI-driven products, exploring agentic workflows,
+        Now I build web and AI driven products, exploring agentic workflows,
         LLMs, and practical automation.
       </p>
       <div className="flex flex-wrap gap-1.5">

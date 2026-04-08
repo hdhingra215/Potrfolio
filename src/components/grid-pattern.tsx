@@ -7,10 +7,10 @@ export default function GridPattern() {
   const containerRef = useRef<HTMLDivElement>(null);
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const smoothX = useSpring(rawX, { stiffness: 120, damping: 20 });
-  const smoothY = useSpring(rawY, { stiffness: 120, damping: 20 });
+  const smoothX = useSpring(rawX, { stiffness: 300, damping: 25, mass: 0.5 });
+  const smoothY = useSpring(rawY, { stiffness: 300, damping: 25, mass: 0.5 });
 
-  const maskImage = useMotionTemplate`radial-gradient(500px circle at ${smoothX}px ${smoothY}px, black, transparent)`;
+  const maskImage = useMotionTemplate`radial-gradient(350px circle at ${smoothX}px ${smoothY}px, black, transparent)`;
 
   useEffect(() => {
     const el = containerRef.current;

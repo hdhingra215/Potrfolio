@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { FileTree } from "@/components/ui/file-tree";
 import GlassCard from "./glass-card";
 import { useSoundContext } from "@/context/sound-context";
@@ -55,86 +53,39 @@ const skillsData = [
   },
 ];
 
-const creativeLinks: Record<string, { text: string; href: string }> = {
-  "photography.png": {
-    text: "View my photography",
-    href: "https://www.instagram.com/hdhingraclicks",
-  },
-  "lightroom.lr": {
-    text: "View my photography",
-    href: "https://www.instagram.com/hdhingraclicks",
-  },
-  "video-editing.mov": {
-    text: "Watch my videos",
-    href: "https://www.youtube.com/@hdhingraclicks",
-  },
-};
-
-function CreativeTooltip({ fileName }: { fileName: string }) {
-  const { playClick } = useSoundContext();
-  const link = creativeLinks[fileName];
-  if (!link) return null;
-
+function TooltipLink({ href, text }: { href: string; text: string }) {
   return (
-    <motion.a
-      href={link.href}
+    <a
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={playClick}
-      initial={{ opacity: 0, y: 4, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 4, scale: 0.96 }}
-      transition={{ duration: 0.15 }}
-      className="absolute z-20 left-full ml-3 top-0 px-3 py-2 bg-card border border-border rounded-lg shadow-lg text-xs text-muted-foreground hover:text-foreground whitespace-nowrap"
+      className="block px-3 py-2 bg-card border border-border rounded-lg shadow-lg text-xs text-muted-foreground hover:text-foreground whitespace-nowrap"
     >
-      {link.text} →
-    </motion.a>
+      {text} →
+    </a>
   );
 }
 
-function SkillsTreeWrapper() {
-  const [hoveredFile, setHoveredFile] = useState<string | null>(null);
-  const { playClick } = useSoundContext();
+const tooltips: Record<string, React.ReactNode> = {
+  "lightroom.lr": (
+    <TooltipLink href="https://www.instagram.com/hdhingraclicks" text="View my photography" />
+  ),
+};
 
-  return (
-    <div
-      className="relative"
-      onMouseOver={(e) => {
-        const target = e.target as HTMLElement;
-        const text = target.closest("[class*='font-mono']")?.textContent || null;
-        if (text && creativeLinks[text]) {
-          setHoveredFile(text);
-        }
-      }}
-      onMouseOut={(e) => {
-        const related = e.relatedTarget as HTMLElement | null;
-        if (!related?.closest("[class*='font-mono']")) {
-          setHoveredFile(null);
-        }
-      }}
-    >
-      <FileTree data={skillsData} onItemClick={playClick} />
-      <AnimatePresence>
-        {hoveredFile && (
-          <div
-            key={hoveredFile}
-            className="pointer-events-auto absolute right-4 top-1/2 -translate-y-1/2"
-          >
-            <CreativeTooltip fileName={hoveredFile} />
-          </div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
+const linkPreviews: Record<string, string> = {
+  "photography.png": "https://www.instagram.com/hdhingraclicks",
+  "video-editing.mov": "https://www.youtube.com/@hdhingraclicks",
+};
 
 export default function SkillsCard() {
+  const { playClick } = useSoundContext();
+
   return (
     <GlassCard className="col-span-12 md:col-span-5" delay={0.15}>
       <h3 className="text-sm font-semibold text-foreground mb-4 tracking-wide uppercase">
         Skills
       </h3>
-      <SkillsTreeWrapper />
+      <FileTree data={skillsData} onItemClick={playClick} tooltips={tooltips} linkPreviews={linkPreviews} />
     </GlassCard>
   );
 }

@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import { LinkPreview } from "@/components/ui/link-preview"
 
 interface FileNode {
   name: string
@@ -14,6 +15,8 @@ interface FileTreeProps {
   data: FileNode[]
   className?: string
   onItemClick?: () => void
+  tooltips?: Record<string, ReactNode>
+  linkPreviews?: Record<string, string>
 }
 
 interface FileItemProps {
@@ -22,6 +25,8 @@ interface FileItemProps {
   isLast: boolean
   parentPath: boolean[]
   onItemClick?: () => void
+  tooltips?: Record<string, ReactNode>
+  linkPreviews?: Record<string, string>
 }
 
 const getFileIcon = (extension?: string) => {
@@ -40,19 +45,21 @@ const getFileIcon = (extension?: string) => {
   return iconMap[extension || "default"] || iconMap.default
 }
 
-function FileItem({ node, depth, isLast, parentPath, onItemClick }: FileItemProps) {
+function FileItem({ node, depth, isLast, parentPath, onItemClick, tooltips, linkPreviews }: FileItemProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
 
   const isFolder = node.type === "folder"
   const hasChildren = isFolder && node.children && node.children.length > 0
   const fileIcon = getFileIcon(node.extension)
+  const tooltip = tooltips?.[node.name]
+  const linkPreviewUrl = linkPreviews?.[node.name]
 
   return (
     <div className="select-none">
       <div
         className={cn(
-          "group relative flex items-center gap-2 py-1 px-2 rounded-md cursor-pointer",
+          "group/row relative flex items-center gap-2 py-1 px-2 rounded-md cursor-pointer w-full",
           "transition-all duration-200 ease-out",
           isHovered && "bg-file-tree-hover",
         )}
@@ -125,20 +132,26 @@ function FileItem({ node, depth, isLast, parentPath, onItemClick }: FileItemProp
         </div>
 
         {/* Name */}
-        <span
-          className={cn(
-            "font-mono text-sm transition-colors duration-200",
-            isFolder
-              ? isHovered
-                ? "text-foreground"
-                : "text-foreground/90"
-              : isHovered
-                ? "text-foreground"
-                : "text-muted-foreground",
-          )}
-        >
-          {node.name}
-        </span>
+        {linkPreviewUrl ? (
+          <LinkPreview url={linkPreviewUrl} className="font-mono text-sm text-muted-foreground hover:text-foreground transition-colors duration-200">
+            <span>{node.name}</span>
+          </LinkPreview>
+        ) : (
+          <span
+            className={cn(
+              "font-mono text-sm transition-colors duration-200",
+              isFolder
+                ? isHovered
+                  ? "text-foreground"
+                  : "text-foreground/90"
+                : isHovered
+                  ? "text-foreground"
+                  : "text-muted-foreground",
+            )}
+          >
+            {node.name}
+          </span>
+        )}
 
         {/* Hover indicator */}
         <div
@@ -147,6 +160,19 @@ function FileItem({ node, depth, isLast, parentPath, onItemClick }: FileItemProp
             isHovered ? "opacity-100 scale-100" : "opacity-0 scale-0",
           )}
         />
+
+        {/* Inline tooltip — stays visible on hover because it's inside the row */}
+        {tooltip && !linkPreviewUrl && (
+          <div
+            className={cn(
+              "absolute left-full ml-2 top-1/2 -translate-y-1/2 z-20 pointer-events-auto",
+              "opacity-0 scale-95 transition-all duration-200",
+              isHovered && "opacity-100 scale-100",
+            )}
+          >
+            {tooltip}
+          </div>
+        )}
       </div>
 
       {/* Children with animated height */}
@@ -168,6 +194,8 @@ function FileItem({ node, depth, isLast, parentPath, onItemClick }: FileItemProp
               isLast={index === node.children!.length - 1}
               parentPath={[...parentPath, !isLast]}
               onItemClick={onItemClick}
+              tooltips={tooltips}
+              linkPreviews={linkPreviews}
             />
           ))}
         </div>
@@ -176,7 +204,7 @@ function FileItem({ node, depth, isLast, parentPath, onItemClick }: FileItemProp
   )
 }
 
-export function FileTree({ data, className, onItemClick }: FileTreeProps) {
+export function FileTree({ data, className, onItemClick, tooltips, linkPreviews }: FileTreeProps) {
   return (
     <div
       className={cn(
@@ -197,7 +225,7 @@ export function FileTree({ data, className, onItemClick }: FileTreeProps) {
       {/* Tree */}
       <div className="space-y-0.5">
         {data.map((node, index) => (
-          <FileItem key={node.name} node={node} depth={0} isLast={index === data.length - 1} parentPath={[]} onItemClick={onItemClick} />
+          <FileItem key={node.name} node={node} depth={0} isLast={index === data.length - 1} parentPath={[]} onItemClick={onItemClick} tooltips={tooltips} linkPreviews={linkPreviews} />
         ))}
       </div>
     </div>
