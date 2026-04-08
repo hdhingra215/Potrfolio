@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "Himanshu Dhingra — Product & AI",
   description:
     "Building AI-powered products with real-world use cases.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({
