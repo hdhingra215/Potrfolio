@@ -10,7 +10,7 @@ export const projects = [
       "SaaS",
       "Multi-Tenant",
     ],
-    link: "https://github.com/hdhingra215/Stampify",
+    link: "https://stampify-vert.vercel.app/",
     featured: true,
   },
   {
