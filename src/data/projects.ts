@@ -21,4 +21,18 @@ export const projects = [
     link: "https://ad-relo.vercel.app",
     featured: true,
   },
+  {
+    title: "MindShift",
+    description:
+      "Interactive cognitive-bias training game designed to challenge decision-making, expose hidden biases, and help players build better reasoning habits through scenario-based gameplay.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Game Design",
+      "Cognitive Science",
+      "Product Design",
+    ],
+    link: "https://mindshift-theta.vercel.app/",
+    featured: true,
+  },
 ];
